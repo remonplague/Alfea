@@ -167,6 +167,7 @@ function composer() {
 function pages() {
   const box = $("#alf-page"); if (!box) return false;
   const k = box.getAttribute("data-page") || param("pag");
+  if (CUSTOM[k]) return customPage();
   const w = el("div", "alf alf-pagex"); w.innerHTML = (k === "grimorio" ? GRIM_HTML : BIB_HTML).replace(/href="#home"/g, 'href="/"').replace(/href="#cronaca"/g, 'href="/#cronaca"');
   const cont = $(".container"); cont.parentNode.insertBefore(w, cont); H.classList.add("alf-is-page");
   $$(".view", w).forEach(v => v.classList.add("on"));

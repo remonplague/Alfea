@@ -20,14 +20,23 @@ function start() {
   defs();
   const saved = sget("el"); setEl(saved && EL[saved] && (saved !== "sangue" || sget("vespro") === "1") ? saved : "");
   safe(topbar, "topbar"); safe(statusPill, "status"); delegate();
-  const id = bodyId();
-  if (pages && safe(pages, "pages")) {}
-  else if (id === "board") safe(home, "home");
+  const id = bodyId(), isErr = d.body.classList.contains("error");
+  if (isErr) safe(errorPage, "error");
+  else if (pages && safe(pages, "pages")) {}
+  else if (id === "board") { safe(home, "home"); safe(homeStats, "stats"); }
   else if (id === "forum") safe(section, "section");
-  else if (id === "topic") safe(topic, "topic");
-  safe(composer, "composer");
-  safe(renderMine, "mine");
+  else if (id === "topic") { safe(topic, "topic"); safe(topicPlus, "topic+"); }
+  else if (id === "profile") safe(profilePage, "profile");
+  else if (id === "members") safe(membersPage, "members");
+  else if (id === "online") safe(onlinePage, "online");
+  else if (id === "search") { if (!safe(searchPage, "search")) safe(topicListPage, "list"); }
+  else if (id === "msg" || id === "user") safe(cpPage, "cp");
+  else safe(authPage, "auth");
+  if (!isErr && !H.classList.contains("alf-has-head") && id !== "board" && id !== "forum" && id !== "topic") safe(errorPage, "error2");
+  safe(postHead, "posthead");
+  safe(composer, "composer"); safe(composerPlus, "composer+");
+  safe(renderMine, "mine"); safe(navMore, "more"); safe(footer, "foot"); safe(extraDelegate, "clicks");
   H.classList.add("alf-ready");
-  if (!sget("seen") && !isGuest() && id === "board") setTimeout(openSoglia, 300);
+  if (!sget("seen") && !isGuest() && id === "board" && !isErr) setTimeout(openSoglia, 300);
 }
 if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", start); else start();

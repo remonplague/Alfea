@@ -1,0 +1,72 @@
+/* ===== Fondamenta scure: ogni pagina di ForumFree, anche quelle che la skin non ridisegna ===== */
+html.alf-skin body{background:var(--bg)!important;color:var(--ink)}
+html.alf-skin .container{background:transparent!important;color:var(--ink);box-shadow:none!important;border:0!important}
+html.alf-skin .container a{color:var(--ink)}
+html.alf-skin .container a:hover{color:var(--el);border-bottom:0!important}
+html.alf-skin .skin_tbl,html.alf-skin .mainbg,html.alf-skin table.mainbg,html.alf-skin .mback,html.alf-skin .profile .skin_tbl,html.alf-skin #board .stats .mback{background:transparent!important;border-color:var(--line)!important;color:var(--ink)}
+html.alf-skin .container>.skin_tbl,html.alf-skin .container>div>.skin_tbl,html.alf-skin .cp>.skin_tbl,html.alf-skin .msg>.skin_tbl,html.alf-skin .search>.skin_tbl{background:linear-gradient(180deg,rgba(18,24,32,.9),rgba(10,14,20,.92))!important;border:1px solid var(--line)!important;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.9)}
+html.alf-skin .mback td,html.alf-skin .mback h1,html.alf-skin .mback h2,html.alf-skin .mtitle{color:var(--ink)!important;font:500 22px/1.2 var(--disp)!important;letter-spacing:.06em}
+html.alf-skin .title,html.alf-skin .darkbar,html.alf-skin .sunbar,html.alf-skin .bar,html.alf-skin .fast.send .sunbar{background:rgba(255,255,255,.035)!important;background-image:none!important;color:var(--ink2)!important;border-color:var(--line)!important;font:600 11.5px/1.6 var(--sans)!important;letter-spacing:.16em;text-transform:uppercase}
+html.alf-skin .title a,html.alf-skin .darkbar a,html.alf-skin .sunbar a{color:var(--ink)!important}
+html.alf-skin .sunbar h2,html.alf-skin .sunbar h3{font:600 12px var(--sans)!important;letter-spacing:.18em;color:var(--ink2)!important}
+html.alf-skin .list>*,html.alf-skin .list>:nth-child(2n),html.alf-skin table.mainbg tr,html.alf-skin table.mainbg tr:nth-child(2n),html.alf-skin .big_list>*,html.alf-skin .big_list>:nth-child(2n){background:transparent!important;border-color:var(--line)!important;color:var(--ink)}
+html.alf-skin .big_list>:hover,html.alf-skin .big_list>:nth-child(2n):hover,html.alf-skin .board .on:hover,html.alf-skin .board .on:nth-child(2n):hover{background:rgba(255,255,255,.04)!important}
+html.alf-skin .forum .annuncio,html.alf-skin .forum .annuncio:nth-child(2n),html.alf-skin .forum .importante,html.alf-skin .forum .importante:nth-child(2n),html.alf-skin .focus,html.alf-skin .focus:nth-child(2n){background:rgba(var(--elrgb),.07)!important}
+html.alf-skin .Item,html.alf-skin .Sub{border-color:var(--line)!important}
+html.alf-skin .tabs{border:0!important;background:none!important;display:flex;flex-wrap:wrap;gap:6px;padding:0!important;margin:0 0 14px!important;list-style:none}
+html.alf-skin .tabs li{background:none!important;border:0!important;margin:0!important;padding:0!important;float:none!important}
+html.alf-skin .tabs a,html.alf-skin .tabs.bottom a,html.alf-skin .tabs.left a,html.alf-skin #tab_r1 a,html.alf-skin .tabs2 div{display:inline-flex!important;align-items:center;min-height:38px;padding:0 16px!important;border-radius:999px!important;border:1px solid var(--line2)!important;background:rgba(255,255,255,.03)!important;background-image:none!important;color:var(--ink2)!important;font:600 13px var(--sans)!important;letter-spacing:.02em;text-decoration:none;transition:border-color .2s,color .2s,background .2s}
+html.alf-skin .tabs a:hover,html.alf-skin .tabs2 div:hover{border-color:var(--el)!important;color:var(--ink)!important}
+html.alf-skin .tabs .current a,html.alf-skin .cp .tabs .current a,html.alf-skin .tabs2 .current div,html.alf-skin #tab_r1 a:hover,html.alf-skin #tab_r3 a:hover{background:rgba(var(--elrgb),.16)!important;border-color:var(--el)!important;color:#fff!important}
+html.alf-skin .post,html.alf-skin .post:nth-child(2n),html.alf-skin #msg .cp .post,html.alf-skin .comments .post,html.alf-skin .comments .post:nth-child(2n),html.alf-skin .fancyborder,html.alf-skin .post .details,html.alf-skin .box_amministratore .details,html.alf-skin .box_moderatore .details,html.alf-skin .box_gruppo1 .details{background:transparent!important;border-color:var(--line)!important;color:var(--ink)}
+html.alf-skin .quote,html.alf-skin .code,html.alf-skin .spoiler,html.alf-skin .quote .quote,html.alf-skin .quote .code,html.alf-skin .spoiler .quote,html.alf-skin .code .code,html.alf-skin .quote .quote .quote{background:rgba(255,255,255,.035)!important;border:0!important;border-left:2px solid rgba(var(--elrgb),.7)!important;border-radius:0 10px 10px 0;color:var(--ink2)!important;padding:12px 16px!important;margin:10px 0!important}
+html.alf-skin .quote_top,html.alf-skin .code_top,html.alf-skin .spoiler_top{background:none!important;border:0!important;color:var(--el)!important;font:600 11px var(--sans)!important;letter-spacing:.18em;text-transform:uppercase;padding:0!important;margin:12px 0 -4px!important}
+html.alf-skin .code{font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace!important;white-space:pre-wrap}
+html.alf-skin .spoiler{cursor:pointer;color:var(--ink2)!important}
+html.alf-skin .u_status,html.alf-skin .box_online .u_status,html.alf-skin .box_anonimo .u_status,html.alf-skin .u_status dt,html.alf-skin .box_online .u_status dt{background:none!important;border:0!important;color:var(--ink2)!important}
+html.alf-skin .popup>div{background:#0c1016!important;border:1px solid var(--line2)!important;color:var(--ink)!important;border-radius:14px}
+html.alf-skin .alert,html.alf-skin .info{background:rgba(var(--elrgb),.08)!important;color:var(--ink)!important;border:1px solid rgba(var(--elrgb),.35)!important;border-radius:12px!important;padding:14px 18px!important}
+html.alf-skin .alert{background:rgba(226,57,79,.1)!important;border-color:rgba(226,57,79,.45)!important}
+html.alf-skin .info b,html.alf-skin .alert b{color:#fff}
+html.alf-skin .profile h2{background:none!important}
+html.alf-skin .sidebox,html.alf-skin .side_calendar,html.alf-skin .side_calendar tr,html.alf-skin .side_calendar td,html.alf-skin .side_calendar td:nth-child(2n){background:transparent!important;border-color:var(--line)!important;color:var(--ink)}
+html.alf-skin .side_calendar .current{background:rgba(var(--elrgb),.2)!important}
+html.alf-skin .pages{display:flex!important;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;list-style:none;padding:0!important;margin:16px 0!important;background:none!important}
+html.alf-skin .pages li{float:none!important;margin:0!important;padding:0!important;background:none!important;border:0!important}
+html.alf-skin .pages li a,html.alf-skin .pages .current,html.alf-skin .pages .jump a,html.alf-skin .pages .lastpost a,html.alf-skin .pages .first a,html.alf-skin .pages .last a,html.alf-skin .pages2 a:link,html.alf-skin .pages2 a:visited{display:inline-flex!important;align-items:center;justify-content:center;min-width:36px;height:36px;padding:0 12px!important;border-radius:999px!important;border:1px solid var(--line2)!important;background:rgba(255,255,255,.03)!important;background-image:none!important;color:var(--ink2)!important;font:600 13px var(--sans)!important}
+html.alf-skin .pages li a:hover,html.alf-skin .pages .jump a:hover,html.alf-skin .pages .lastpost a:hover,html.alf-skin .pages .first a:hover,html.alf-skin .pages .last a:hover{border-color:var(--el)!important;color:#fff!important}
+html.alf-skin .pages .current{background:#fff!important;color:#0a0a0f!important;border-color:#fff!important}
+html.alf-skin .container input[type=text],html.alf-skin .container input[type=password],html.alf-skin .container input[type=email],html.alf-skin .container input[type=number],html.alf-skin .container input[type=url],html.alf-skin .container input:not([type]),html.alf-skin .container textarea,html.alf-skin .container select,html.alf-skin .textinput{background:#0b0f15!important;background-image:none!important;color:var(--ink)!important;border:1px solid var(--line2)!important;border-radius:8px!important;font:14px var(--sans)!important;box-shadow:none!important}
+html.alf-skin .container input[type=text],html.alf-skin .container input[type=password],html.alf-skin .container input:not([type]),html.alf-skin .container select{min-height:36px;padding:0 10px!important}
+html.alf-skin .container textarea{padding:10px 12px!important;line-height:1.6!important}
+html.alf-skin .container input:focus,html.alf-skin .container textarea:focus,html.alf-skin .container select:focus{outline:0;border-color:var(--el)!important;box-shadow:0 0 0 3px rgba(var(--elrgb),.18)!important}
+html.alf-skin .container input[type=checkbox],html.alf-skin .container input[type=radio]{accent-color:var(--el)}
+html.alf-skin .codebuttons,html.alf-skin .forminput[type=submit],html.alf-skin .forminput[type=button],html.alf-skin button.forminput,html.alf-skin .container input[type=submit],html.alf-skin .container input[type=button],html.alf-skin .container input[type=reset],html.alf-skin .darkbar input.forminput,html.alf-skin .fast.send input.forminput,html.alf-skin .title input.forminput,html.alf-skin .navsub .forminput{background:#fff!important;background-image:none!important;color:#0a0a0f!important;border:0!important;border-radius:6px!important;min-height:36px;padding:0 16px!important;font:700 13px var(--sans)!important;letter-spacing:.02em;cursor:pointer;text-shadow:none!important;box-shadow:none!important;transition:transform .15s,background .2s}
+html.alf-skin .codebuttons:hover,html.alf-skin .container input[type=submit]:hover,html.alf-skin .darkbar .forminput:hover,html.alf-skin .fast.send .forminput:hover,html.alf-skin .title input.forminput:hover,html.alf-skin .navsub .forminput:hover{background:rgba(255,255,255,.82)!important}
+html.alf-skin .container select.forminput,html.alf-skin .title select.forminput{background:#0b0f15!important;color:var(--ink)!important;border:1px solid var(--line2)!important;font:500 13px var(--sans)!important}
+html.alf-skin .container table{background:transparent!important}
+html.alf-skin .container td,html.alf-skin .container th{border-color:var(--line)!important;color:inherit}
+html.alf-skin .plus,html.alf-skin .minus{background-image:none!important;background-color:transparent!important}
+html.alf-skin .container hr{border:0;height:1px;background:var(--line2)}
+html.alf-skin ::selection{background:rgba(var(--elrgb),.35);color:#fff}
+html.alf-skin{scrollbar-color:rgba(255,255,255,.22) #07090d}
+html.alf-has-head .container ul.nav{display:none!important}
+html.alf-skin .container ul.nav{background:none!important;font:600 11.5px var(--sans)!important;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+html.alf-skin .container ul.nav img{display:none}
+html.alf-skin .container ul.nav a{color:var(--ink2)!important;font-style:normal}
+
+/* il riquadro promozionale di ForumFree resta, ma vestito di scuro */
+html.alf-skin #FFA-box{background:transparent!important;color:var(--ink2)!important;max-width:1180px;margin:0 auto}
+html.alf-skin #FFA-box .FFA-head span{font:600 11.5px var(--sans)!important;letter-spacing:.2em;color:var(--ink3)!important}
+html.alf-skin #FFA-box .FFA-element{background:#0b0e14!important;border:1px solid var(--line)!important;border-radius:12px!important;overflow:hidden;box-shadow:none!important}
+html.alf-skin #FFA-box .FFA-element img{filter:saturate(.6) brightness(.8)}
+html.alf-skin #FFA-box .FFA-text,html.alf-skin #FFA-box .FFA-text *{color:var(--ink3)!important}
+html.alf-skin .skin_tbl_width{background:transparent!important}
+html.alf-skin .footer,html.alf-skin .footer *{color:var(--ink3)!important;background:transparent!important}
+html.alf-skin .footer a:hover{color:var(--ink)!important}
+
+html.alf-skin .spoiler{padding:0!important;cursor:default}
+html.alf-skin .spoiler>.code_top{margin:0!important;padding:12px 16px!important}
+html.alf-skin .spoiler>.code_top a{color:var(--ink2)!important;text-transform:none;letter-spacing:0}
+html.alf-skin .spoiler>.code{margin:0!important;border:0!important;background:none!important;padding:0 16px 14px!important;font:inherit!important;white-space:normal;color:var(--ink)!important}
+html.alf-skin .title2.top .lt{display:flex!important;align-items:center;gap:4px}

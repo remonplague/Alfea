@@ -40,7 +40,7 @@ function defs() {
 const wing = t => { const s = d.getElementById("w-" + t); return s ? `<svg viewBox="${s.getAttribute("viewBox")}" aria-hidden="true" focusable="false">${s.innerHTML}</svg>` : ""; };
 
 /* ---------- la barra in alto ---------- */
-const NAV = [["home", "Home", "/"], ["episodi", "Episodi", "/#episodi"], ["cast", "Cast", "/#cast"], ["luoghi", "Luoghi", "/#luoghi"], ["biblioteca", "Biblioteca", "/?pag=biblioteca"], ["grimorio", "Grimorio", "/?pag=grimorio"]];
+const NAV = [["home", "Home", "/"], ["episodi", "Episodi", "/?pag=episodi"], ["cast", "Cast", "/?pag=cast"], ["mappa", "Luoghi", "/?pag=mappa"], ["biblioteca", "Biblioteca", "/?pag=biblioteca"], ["grimorio", "Grimorio", "/?pag=grimorio"]];
 function topbar() {
   if ($("#alf-top")) return;
   const w = el("div", "alf alf-top");
@@ -142,7 +142,7 @@ function search(raw) {
   return Promise.all([episodes().catch(() => []), castList()]).then(([eps, cs]) => {
     eps.forEach(e => { if (fold(e.title + " " + e.desc).indexOf(qq) > -1) r.push(["/?t=" + e.t, e.title, "Episodio " + epCode(e.n)]); });
     cs.forEach(c => { if (fold(c.nome + " " + c.origine + " " + c.via).indexOf(qq) > -1) r.push([c.t ? "/?t=" + c.t : "/#cast", c.nome, "Personaggio · " + (c.via || "")]); });
-    r.push(["/?act=Search&q=" + encodeURIComponent(raw.trim()) + "&f=&CODE=01", "Cerca «" + raw.trim() + "» in tutti i messaggi", "Ricerca di ForumFree"]);
+    r.push(["/?act=Search&alfq=" + encodeURIComponent(raw.trim()), "Cerca «" + raw.trim() + "» ovunque, anche nei messaggi", "Ricerca completa"]);
     return r.slice(0, 14).map(([h, t, k]) => `<a class="li" style="grid-template-columns:1fr auto" href="${esc(h)}"><b>${esc(t)}</b><span>${esc(k)}</span></a>`).join("");
   });
 }
