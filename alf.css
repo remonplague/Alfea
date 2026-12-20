@@ -1115,3 +1115,4 @@ html.alf-skin .container .summary .skin_tbl{background:transparent!important}
 
 .alf .sg-s.cut{background:radial-gradient(60% 70% at 50% 42%,rgba(var(--rgb,120,120,140),.32),#000 72%)}
 .alf .sg-s.cut img{position:absolute;top:0;bottom:0;left:0;right:0;margin:auto;width:min(100%,calc(100vh * .667));height:100%;object-fit:cover;object-position:50% 20%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+html.alf-skin .container .summary .title,html.alf-skin .container .summary .mback,html.alf-skin .container .summary h2{background:#14161e!important;color:var(--ink2)!important;border-color:rgba(255,255,255,.08)!important}
