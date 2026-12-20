@@ -5,3 +5,12 @@ html:not(.alf-skin) a:hover{color:#ffd34d}
 html:not(.alf-skin) .container{max-width:1200px;margin:30px auto;padding:0 30px 40px;background:#0c0e14!important;border:0!important;box-shadow:none!important;color:#d9dce4}
 html:not(.alf-skin) .skin_tbl,html:not(.alf-skin) .mainbg,html:not(.alf-skin) .mback,html:not(.alf-skin) .title,html:not(.alf-skin) td{background:transparent!important;color:#d9dce4!important;border-color:rgba(220,228,240,.12)!important}
 html:not(.alf-skin) input,html:not(.alf-skin) textarea,html:not(.alf-skin) select{background:#11141c!important;color:#f2f3f7!important;border:1px solid rgba(220,228,240,.22)!important}
+html:not(.alf-skin) .header{background:none!important;height:auto!important;padding:56px 0 18px!important;text-align:center;border:0!important;box-shadow:none!important}
+html:not(.alf-skin) .header a,html:not(.alf-skin) .header span{display:inline-block;font:500 46px Cinzel,Georgia,serif!important;letter-spacing:.42em;background:linear-gradient(90deg,#ff6a2b,#ffd34d,#4fd27a,#2fb8ff,#b07cff);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-decoration:none;text-shadow:none}
+html:not(.alf-skin) .header img{display:none}
+html:not(.alf-skin) .msg .skin_tbl{border:1px solid rgba(220,228,240,.14)!important;border-radius:16px;overflow:hidden}
+html:not(.alf-skin) .alert{background:rgba(226,57,79,.1)!important;border:1px solid rgba(226,57,79,.45)!important;color:#f2f3f7!important;border-radius:12px;padding:14px 18px!important}
+html:not(.alf-skin) .alert *{color:#f2f3f7!important}
+html:not(.alf-skin) .mback,html:not(.alf-skin) .darkbar,html:not(.alf-skin) .list>*{background:transparent!important}
+html:not(.alf-skin) .darkbar input,html:not(.alf-skin) input.forminput,html:not(.alf-skin) .codebuttons{background:#fff!important;color:#0a0a0f!important;border:0!important;border-radius:6px;padding:8px 18px;font-weight:700}
+html:not(.alf-skin) .mtitle,html:not(.alf-skin) .mback h1,html:not(.alf-skin) .mback h2{color:#f2f3f7!important;font-family:Cinzel,Georgia,serif!important;letter-spacing:.08em}
