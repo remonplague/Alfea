@@ -1161,8 +1161,8 @@ function ccard(c, extraCls) {
 }
 /* una riga-episodio, per gli elenchi */
 function epRow(e, i, extra) {
-  const s = SEZ.find(x => x.id === e.place) || {};
-  return `<a class="dr" href="/?t=${e.t}"><span class="k">${i + 1}</span><span class="tn">${s.id ? `<img loading="lazy" src="${U(SIMG[s.id], 320)}" alt="">` : ""}<span class="pr"><i style="width:${Math.min(100, 8 + (e.replies || 0) * 6)}%"></i></span></span><span><b>${e.n ? `<em class="epn">${epCode(e.n)}</em> ` : ""}${esc(e.title)}</b><span>${s.n ? esc(s.n) + " · " : ""}${e.desc ? esc(e.desc) + " · " : ""}${e.replies === 1 ? "1 risposta" : (e.replies || 0) + " risposte"}${extra ? " · " + extra : ""}</span></span><span class="w">${e.last ? esc(ago(e.last)) : ""}</span></a>`;
+  const s = SEZ.find(x => x.id === e.place) || {}, off = !s.id && e.f ? OFF[OFFK[e.f]] : null, im = s.id ? U(SIMG[s.id], 320) : off ? U(off[1], 320) : "";
+  return `<a class="dr" href="/?t=${e.t}"><span class="k">${i + 1}</span><span class="tn">${im ? `<img loading="lazy" src="${im}" alt="">` : ""}<span class="pr"><i style="width:${Math.min(100, 8 + (e.replies || 0) * 6)}%"></i></span></span><span><b>${e.n ? `<em class="epn">${epCode(e.n)}</em> ` : ""}${esc(e.title)}</b><span>${s.n ? esc(s.n) + " · " : ""}${e.desc ? esc(e.desc) + " · " : ""}${e.replies === 1 ? "1 risposta" : (e.replies || 0) + " risposte"}${extra ? " · " + extra : ""}</span></span><span class="w">${e.last ? esc(ago(e.last)) : ""}</span></a>`;
 }
 
 /* ---------- il profilo: un fascicolo ---------- */
@@ -1456,7 +1456,7 @@ function pgCast(w) {
   $("#cq").addEventListener("input", draw);
   castList().then(cs => {
     CS = cs; draw();
-    $("#pvt").innerHTML = `<div class="pvt-h"><span>Prestavolto</span><span>Personaggio</span><span>Giocatore</span></div>` + cs.map(c => `<a class="pvt-r" href="${c.t ? "/?t=" + c.t : "#"}"><span><img loading="lazy" src="${esc(imgOf(c, 80, 80))}" alt="" referrerpolicy="no-referrer">${esc(c.pv || "Non indicato")}</span><span style="color:${elOfC(c).c}">${esc(c.nome)}</span><span>${esc(c.player || "—")}</span></a>`).join("");
+    $("#pvt").innerHTML = `<div class="pvt-h"><span>Prestavolto</span><span>Personaggio</span><span>Giocatore</span></div>` + cs.map(c => `<a class="pvt-r" href="${c.t ? "/?t=" + c.t : "#"}"><span><img loading="lazy" src="${esc(imgOf(c, 80, 80))}" alt="" referrerpolicy="no-referrer"><span class="${c.pv ? "" : "nopv"}">${esc(c.pv || "Volto non indicato")}</span></span><span style="color:${elOfC(c).c}">${esc(c.nome)}</span><span>${esc(c.player || "—")}</span></a>`).join("");
     const bySuite = {}; cs.forEach(c => { const s = c.suite || "Senza suite"; (bySuite[s] = bySuite[s] || []).push(c); });
     $("#suitesx").innerHTML = Object.keys(bySuite).map(s => { const meta = SUITES.find(x => fold(x.n) === fold(s)) || {}; return `<div class="suite"><div class="suite-h"><b>${esc(s)}</b>${meta.t ? `<span>${esc(meta.t)}</span>` : ""}</div><div class="suite-m">${bySuite[s].map(c => `<a href="${c.t ? "/?t=" + c.t : "#"}" style="--c:${elOfC(c).c}"><img loading="lazy" src="${esc(imgOf(c, 120, 120))}" alt="" referrerpolicy="no-referrer"><span>${esc(firstName(c.nome))}</span></a>`).join("")}</div>${meta.fama != null ? `<div class="suite-s"><span>Fama ${meta.fama}</span><span>Sospetto ${meta.sos}</span></div>` : ""}</div>`; }).join("");
   });
@@ -1466,6 +1466,7 @@ function pgCast(w) {
 const MAPXY = { castello: [560, 420], dormitori: [470, 330], biblioteca: [650, 320], serre: [430, 500], lago: [640, 545], barriera: [330, 250], bosco: [255, 470], aster: [150, 300], portale: [150, 720],
   magix: [1000, 400], fonterossa: [905, 590], torrenuvola: [1085, 215], solaria: [1350, 180], domino: [1465, 430], linphea: [1330, 660], eraklyon: [1200, 770] };
 const MAPL = [["castello", "dormitori"], ["castello", "biblioteca"], ["castello", "serre"], ["castello", "lago"], ["serre", "bosco"], ["bosco", "aster"], ["barriera", "aster"], ["bosco", "portale"], ["castello", "magix", 1], ["magix", "fonterossa"], ["magix", "torrenuvola"], ["magix", "solaria", 1], ["magix", "domino", 1], ["fonterossa", "eraklyon", 1], ["solaria", "domino"], ["domino", "linphea"], ["linphea", "eraklyon"], ["fonterossa", "linphea", 1]];
+const ZLAB = { "Alfea": [560, 158], "Oltre la Barriera": [205, 190], "Dimensione Magica": [960, 140], "I Regni": [1480, 575], "Il Primo Mondo": [150, 615] };
 const ZONEC = { "Alfea": [560, 430, 300], "Oltre la Barriera": [200, 400, 220], "Dimensione Magica": [1000, 400, 240], "I Regni": [1330, 470, 290], "Il Primo Mondo": [150, 720, 140] };
 function pgMappa(w) {
   let stars = ""; const r = rng(77); for (let i = 0; i < 160; i++) stars += `<circle cx="${(r() * 1600).toFixed(0)}" cy="${(r() * 900).toFixed(0)}" r="${(r() * 1.4 + .3).toFixed(2)}" opacity="${(r() * .6 + .2).toFixed(2)}"/>`;
@@ -1476,7 +1477,7 @@ function pgMappa(w) {
       <defs><radialGradient id="mg-z"><stop offset="0" stop-color="#9fb4ff" stop-opacity=".16"/><stop offset="1" stop-color="#9fb4ff" stop-opacity="0"/></radialGradient>
       <filter id="mglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs>
       <rect width="1600" height="900" fill="#05070d"/><g fill="#dfe6ff">${stars}</g>
-      ${Object.keys(ZONEC).map(z => { const [x, y, rr] = ZONEC[z]; return `<circle cx="${x}" cy="${y}" r="${rr}" fill="url(#mg-z)"/><text class="mz-l" x="${x}" y="${y - rr * .78}" text-anchor="middle">${esc(z.toUpperCase())}</text>`; }).join("")}
+      ${Object.keys(ZONEC).map(z => { const [x, y, rr] = ZONEC[z]; return `<circle cx="${x}" cy="${y}" r="${rr}" fill="url(#mg-z)"/><text class="mz-l" x="${(ZLAB[z] || [x])[0]}" y="${(ZLAB[z] || [0, y - rr * .78])[1]}" text-anchor="middle">${esc(z.toUpperCase())}</text>`; }).join("")}
       <circle class="m-bar" cx="560" cy="430" r="250" fill="none"/>
       <g class="m-lines">${MAPL.map(([a, b, bend]) => `<path d="${curve(a, b, bend)}" data-a="${a}" data-b="${b}"/>`).join("")}</g>
       <g id="mnodes">${SEZ.map(s => { const [x, y] = MAPXY[s.id] || [0, 0], c = EL[PEL[s.id] || "luce"].c; return `<g class="mn" data-id="${s.id}" data-z="${esc(s.g)}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${esc(s.n)}"><circle r="26" fill="${c}" opacity=".22" filter="url(#mglow)"/><circle class="mn-p" r="16" fill="none" stroke="${c}"/><circle r="7" fill="${c}"/><text y="44" text-anchor="middle">${esc(s.n)}</text><text class="mn-c" y="62" text-anchor="middle" data-cnt="${s.id}"></text></g>`; }).join("")}</g>
@@ -1673,7 +1674,7 @@ const TAGS = [
 ];
 function richTags(root) {
   const cells = root && root.matches && root.matches(".tg-demo") ? [root] : $$(".tg-demo, .alf-prose", root || d).concat(bodyId() === "topic" ? $$(".topic li.post").map(bodyCell).filter(Boolean) : []);
-  cells.forEach(p => { if (!p || p.dataset.tg) return; let h = p.innerHTML; const o = h; if (h.indexOf("[") < 0) return; TAGS.forEach(([re, fn]) => { h = h.replace(re, fn); }); if (h !== o) p.innerHTML = h; p.dataset.tg = "1"; });
+  cells.forEach(p => { if (!p || p.dataset.tg) return; let h = p.innerHTML; const o = h; if (h.indexOf("[") < 0) return; TAGS.forEach(([re, fn]) => { h = h.replace(re, (...a) => fn(...a) + "<!--tg-->"); }); if (h !== o) { h = h.replace(/(<br\s*\/?>\s*){1,2}(<div class="tg-)/gi, "$2").replace(/<\/div><!--tg-->(\s|&nbsp;|<br\s*\/?>){0,4}/gi, "</div>").replace(/<!--tg-->/g, ""); p.innerHTML = h; } p.dataset.tg = "1"; });
 }
 
 /* ---------- la discussione: avanzamento, turno, link ai post ---------- */
@@ -1684,7 +1685,7 @@ function topicPlus() {
   const upd = () => { const h = d.documentElement.scrollHeight - innerHeight; bar.firstChild.style.width = (h > 0 ? Math.min(100, scrollY / h * 100) : 0) + "%"; };
   addEventListener("scroll", upd, { passive: true }); upd();
   /* il link a un post: clic sulla data */
-  $$(".topic li.post").forEach(p => { const id = nInt(p.id), when = $(".title2.top .when, .title2.top .right, .title2.top td.right a, tr.title2.top a[href*='#entry']", p) || $("tr.title2.top", p); if (!id || !when || $(".alf-perma", p)) return;
+  $$(".topic li.post").forEach(p => { const id = nInt(p.id), when = $(".title2.top .lt", p) || $(".title2.top td.right", p); if (!id || !when || $(".alf-perma", p)) return;
     const b = el("button", "alf-perma", ico("link", 14)); b.title = "Copia il link a questo post"; b.onclick = e => { e.preventDefault(); const u = location.origin + "/?t=" + tid() + "#entry" + id; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast("Link copiato", "Incollalo dove vuoi: porta dritto a questo post.")).catch(() => prompt("Copia il link", u)); }; when.appendChild(b); });
   /* di chi è il turno */
   const desc = txt($("#alf-th .lede")), parts = desc.indexOf("·") > -1 ? desc.split("·").pop().split(/,| e /).map(s => s.trim()).filter(s => s && s.length < 30) : [];
