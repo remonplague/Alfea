@@ -1,0 +1,83 @@
+<section class="view" id="v-grimorio">
+ <div class="phead"><div class="ph"><img src="https://images.unsplash.com/photo-1719674572373-af26318f86fb?auto=format&fit=crop&w=2200&q=70" alt="Una fiamma che nasce dal palmo di una mano"></div><div class="shade"></div>
+  <div class="wrap"><div class="crumb"><a href="#home">Alfea</a><span>/</span><span>Il Grimorio</span></div><h1>Forgiati nel Fato</h1><p class="lede">Il sistema di Alfea: Forged in the Dark riscritto per il forum. Magia che nasce dalle emozioni, tiri veloci, Orologi che muovono il mondo anche senza un master.</p></div></div>
+ <div class="wrap band">
+  <section class="gsec">
+   <h2>Il tiro</h2>
+   <p>Tiri tanti d6 quanti i pallini dell'azione e guardi il dado più alto. Con 6 ce la fai, con 4 o 5 ce la fai ma paghi un prezzo, con 1, 2 o 3 le cose vanno male. Due 6 sono un critico. Con zero pallini tiri due dadi e tieni il più basso.</p>
+   <div class="roller">
+    <div class="ctl">
+     <div class="fld"><span>Pallini nell'azione</span><div class="seg" id="r-dots"></div></div>
+     <div class="fld"><span>Dadi bonus</span><div class="seg" id="r-bon"><button data-b="spinta" aria-pressed="false">Spinta, 2 Stress</button><button data-b="aiuto" aria-pressed="false">Aiuto</button><button data-b="fiamma" aria-pressed="false">Fiamma</button></div></div>
+     <div class="fld"><span>Posizione</span><div class="seg" id="r-pos"><button aria-pressed="false">Controllata</button><button aria-pressed="true">Rischiosa</button><button aria-pressed="false">Disperata</button></div></div>
+     <div class="fld"><span>Effetto</span><div class="seg" id="r-eff"><button aria-pressed="false">Limitato</button><button aria-pressed="true">Normale</button><button aria-pressed="false">Grande</button></div></div>
+     <button class="btn" id="r-go" style="justify-self:start">Tira i dadi</button>
+    </div>
+    <div class="out">
+     <div class="dice" id="r-dice"></div>
+     <div class="res" id="r-res"><b>Pronto a tirare</b><p>Scegli i pallini, i bonus, la posizione e l'effetto.</p></div>
+     <div class="copyline" id="r-line">Il risultato apparirà qui, pronto da incollare nel post.</div>
+     <button class="btn ghost" id="r-copy" style="align-self:start">Copia per il post</button>
+    </div>
+   </div>
+  </section>
+  <section class="gsec">
+   <h2>Attributi e azioni</h2>
+   <p>Tre attributi, quattro azioni ciascuno. Un personaggio parte con sette pallini da distribuire (massimo due per azione) più quelli della sua Via. Per resistere a una conseguenza tiri l'attributo: un dado per ogni azione che ha almeno un pallino.</p>
+   <div class="acts">
+    <div><h3>Intuito <small>capire</small></h3><dl><dt>Studiare</dt><dd>Leggere, ricercare, capire un incantesimo o una persona.</dd><dt>Scrutare</dt><dd>Osservare un luogo, notare dettagli, prevedere cosa succederà.</dd><dt>Rintracciare</dt><dd>Seguire tracce, cercare qualcuno, cacciare.</dd><dt>Distillare</dt><dd>Pozioni, erbe, rimedi e sabotaggi alchemici.</dd></dl></div>
+    <div><h3>Prodezza <small>agire</small></h3><dl><dt>Combattere</dt><dd>Corpo a corpo, duello, rissa.</dd><dt>Sgattaiolare</dt><dd>Muoversi non visti, forzare serrature, sfidare il coprifuoco.</dd><dt>Manovrare</dt><dd>Correre, arrampicarsi, schivare, cavalcare.</dd><dt>Spezzare</dt><dd>Forza bruta: sfondare, abbattere, demolire.</dd></dl></div>
+    <div><h3>Animo <small>sentire</small></h3><dl><dt>Evocare</dt><dd>Incanalare il proprio elemento. Solo le fate.</dd><dt>Persuadere</dt><dd>Convincere, mentire, sedurre.</dd><dt>Comandare</dt><dd>Imporsi, guidare un gruppo, intimidire.</dd><dt>Sintonizzare</dt><dd>Entrare in sintonia con persone, luoghi, magia altrui.</dd></dl></div>
+   </div>
+  </section>
+  <section class="gsec">
+   <h2>La Fiamma</h2>
+   <p>Nella serie la magia delle fate esplode quando le emozioni sono troppo forti. Qui funziona così: ogni fata sceglie un'Emozione-àncora (Rabbia, Paura, Amore, Dolore, Orgoglio o Speranza).</p>
+   <div class="rules">
+    <div><h3>Accendersi</h3><p>Quando Evochi mentre la tua emozione è viva nella scena, prendi un dado in più e segni 1 Fiamma. La Fiamma ha quattro caselle e si svuota solo nel tempo libero, con il Rifugio.</p><span class="track fi"><i class="f"></i><i class="f"></i><i></i><i></i></span></div>
+    <div><h3>Sovraccarico</h3><p>Quando la quarta casella si riempie, il tuo prossimo incantesimo ha effetto Grande ma sfugge al controllo: chi risponde dopo di te descrive cosa brucia, si allaga o si spezza. Poi la Fiamma si azzera e ottieni un Segno, una cicatrice permanente della magia.</p></div>
+   </div>
+  </section>
+  <section class="gsec" id="trasformazione">
+   <h2>La Trasformazione</h2>
+   <p>Ogni fata attraversa tre stadi. Ad Alfea, quest'anno, nessuno ha ancora l'Incanto: il primo che lo raggiunge cambia la storia.</p>
+   <div class="trlv" id="trlv"></div>
+   <p class="small muted" style="margin:18px 0 0">Gli Specialisti non si trasformano: al posto delle Ali hanno l'equipaggiamento di Fonte Rossa (vedi la loro Via). Le Streghe di Sangue non hanno ali: hanno la Corona di Spine, e non la vuole nessuno.</p>
+  </section>
+  <section class="gsec">
+   <h2>Stress, traumi e danni</h2>
+   <div class="rules">
+    <div><h3>Stress</h3><ul><li>Nove caselle. Spingersi costa 2 Stress: un dado in più, o un effetto migliore.</li><li>Resistere a una conseguenza: tiri l'attributo e segni 6 meno il dado più alto. Con un critico recuperi 1 Stress.</li><li>Oltre la nona casella: un Trauma, e sei fuori dalla scena. Al quarto Trauma il personaggio lascia Alfea.</li><li>Traumi: Freddo, Ossessionato, Paranoico, Spericolato, Fragile, Instabile.</li></ul></div>
+    <div><h3>Danni</h3><ul><li><b>Lieve</b>: effetto ridotto sulle azioni che coinvolge.</li><li><b>Moderato</b>: un dado in meno.</li><li><b>Grave</b>: non agisci senza l'aiuto di qualcuno.</li><li><b>Fatale</b>: si muore, o peggio. Solo con il consenso di chi gioca il personaggio.</li></ul></div>
+   </div>
+  </section>
+  <section class="gsec">
+   <h2>Le Vie</h2>
+   <p>La Via è il playbook: dice che magia (o che lama) porti ad Alfea. Si parte con un'abilità a scelta e se ne guadagna una ogni otto punti esperienza di Via.</p>
+   <div class="vie" id="vie"></div>
+  </section>
+  <section class="gsec">
+   <h2>La Suite</h2>
+   <p>Come nella serie, si vive in suite, e la suite è la squadra. Ha un tipo, una Fama, un Sospetto (nove caselle: alla nona arriva il Richiamo della Preside) e dei Favori da spendere.</p>
+   <div class="rules" id="suitetypes"></div>
+  </section>
+  <section class="gsec">
+   <h2>Orologi, tempo libero, esperienza</h2>
+   <div class="rules">
+    <div><h3>Orologi</h3><p>Cerchi divisi in 4, 6, 8 o 12 spicchi. Ogni Orologio è un pericolo o un progetto: quando si riempie, succede. Ogni giocata ne ha uno suo; quelli delle fazioni avanzano quando una giocata si chiude, quelli maggiori (la Barriera, il Canto) li muove lo staff.</p></div>
+    <div><h3>Tempo libero</h3><p>Tra una giocata e l'altra ogni personaggio fa due azioni: allenarsi, curarsi, un progetto a lungo termine, una lezione privata o il Rifugio, che svuota Stress e Fiamma. Esagerare con il Rifugio fa salire il Sospetto della suite.</p></div>
+    <div><h3>Esperienza</h3><p>A fine giocata segni un punto per ognuna: hai tirato in posizione disperata; hai mostrato la tua Emozione-àncora o il tuo passato; hai messo alla prova un Legame. Otto punti in un attributo danno un pallino, otto nella Via una nuova abilità.</p></div>
+    <div><h3>Legami</h3><p>Ogni personaggio ha almeno tre Legami con altri personaggi o con le fazioni. Quando agisci per (o contro) un Legame puoi chiedere a chi lo gioca un dado di Aiuto, o offrirgli una complicazione.</p></div>
+   </div>
+  </section>
+  <section class="gsec" style="margin-bottom:0">
+   <h2>Giocare senza master</h2>
+   <p>Il forum deve funzionare anche quando lo staff dorme. Cinque regole tengono il gioco libero e onesto.</p>
+   <div class="rules">
+    <div><ol><li><b>Apertura</b>: chi apre la giocata dichiara luogo, momento (giorno o coprifuoco), obiettivo e un Orologio di 4 o 6 spicchi.</li><li><b>Tiri liberi</b>: dichiari azione, posizione ed effetto. Se nessuno obietta nel post successivo, valgono.</li><li><b>Regola del Testimone</b>: con un successo parziale o un fallimento, è chi risponde dopo di te a scegliere la conseguenza.</li></ol></div>
+    <div><ol start="4"><li><b>Chiusura</b>: chi chiude la giocata compila la scheda di chiusura: esperienza, Fama, Sospetto e una o due tacche sugli Orologi di fazione toccati.</li><li><b>Eventi</b>: una volta al mese lo staff muove gli Orologi maggiori e apre un evento per tutti, come la Notte più Lunga.</li></ol></div>
+   </div>
+  </section>
+ </div>
+</section>
+
