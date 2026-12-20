@@ -1392,6 +1392,14 @@ function footer() {
   const cont = $(".container"); cont.parentNode.insertBefore(f, cont.nextSibling);
 }
 
+/* ---------- entrare e iscriversi ---------- */
+function authPage() {
+  const a = ACT(); if (!/^(login|reg|lostpass)/.test(a)) return false;
+  const reg = /^reg/.test(a);
+  mountHead(miniHead(U(SIMG.barriera, 2000), crumbs([[reg ? "Iscriviti" : "Entra"]]), reg ? "Varca la <em>Barriera</em>" : "Bentornata ad <em>Alfea</em>", reg ? "Un account, poi una scheda: il primo passo per entrare al castello." : "Il castello ti aspetta. Le suite, il lago, la Notte più Lunga."), "alf-auth");
+  return true;
+}
+
 /* ================= LE PAGINE NUOVE ================= */
 const ZLIST = ["Alfea", "Oltre la Barriera", "Dimensione Magica", "I Regni", "Il Primo Mondo"];
 const zoneOf = id => (SEZ.find(s => s.id === id) || {}).g || "";
@@ -1584,7 +1592,7 @@ function pgCrea(w) {
   const forms = [
     () => `<h2>Scegli la tua Via</h2><p class="muted">La Via è l'elemento, ma anche il modo in cui stai al mondo.</p><div class="cr-vie">${VIE.filter(v => v.id !== "sangue").map(v => `<button class="cr-via${S.el === v.id ? " on" : ""}" data-el="${v.id}" style="--c:${EL[v.id].c}"><span class="mbv">${pack(v.id).slice(0, 2).map(x => `<span>${icon(x)}</span>`).join("")}</span><b>${sig(v.id)}${esc(v.n)}</b><em>${esc(v.p)}</em></button>`).join("")}</div>`,
     () => `<h2>Chi sei</h2>${field("nome", "Nome e cognome", "Es. Mara Lindqvist")}<div class="cr-2"><label class="cr-l"><span>Anno</span><select data-k="anno">${["I anno", "II anno", "III anno"].map(a => `<option${S.anno === a ? " selected" : ""}>${a}</option>`).join("")}</select></label><label class="cr-l"><span>Suite</span><select data-k="suite"><option value="">Da decidere</option>${SUITES.map(s => `<option${S.suite === s.n ? " selected" : ""}>${esc(s.n)}</option>`).join("")}</select></label></div>${field("origine", "Origine", "Es. Changeling, cresciuta a Oslo")}${S.el === "spec" ? "" : field("emozione", "Emozione-ancora", "Rabbia, nostalgia, paura…")}<div class="cr-2">${field("img", "Prestavolto (link all'immagine)", "https://…")}${field("pv", "Prestavolto (nome)", "Es. Anya Taylor-Joy")}</div>`,
-    () => `<h2>Le azioni</h2><p class="muted">Hai <b id="crleft">${7 - used()}</b> pallini da distribuire, massimo due per azione. In più la tua Via ti dà un pallino in <b>${viaDot() || "…"}</b>.</p><div class="cr-az">${GRP.map(([g, as]) => `<div><h3>${g}</h3>${as.map(a => { const n = (S.az[a] || 0) + (a === viaDot() ? 1 : 0); return `<div class="cr-a"><span>${a}</span><span class="cr-d" data-a="${a}">${[1, 2, 3].map(i => `<button class="${i <= n ? "on" : ""}${a === viaDot() && i === 1 ? " via" : ""}" data-n="${i}" aria-label="${a} ${i}"></button>`).join("")}</span></div>`; }).join("")}</div>`).join("")}</div>`,
+    () => `<h2>Le azioni</h2><p class="muted">Hai <b id="crleft">${7 - used()}</b> pallini da distribuire, massimo due per azione. In più la tua Via ti dà un pallino in <b>${viaDot() || "…"}</b>.</p><div class="cr-az">${GRP.map(([g, as]) => `<div><h3>${g}</h3>${as.map(a => { const n = (S.az[a] || 0) + (a === viaDot() ? 1 : 0); return `<div class="cr-a"><span>${a}</span><span class="cr-d" data-a="${a}">${[1, 2, 3].map(i => `<button class="${i <= n ? "on" : ""}${a === viaDot() && i === 1 ? " vdot" : ""}" data-n="${i}" aria-label="${a} ${i}"></button>`).join("")}</span></div>`; }).join("")}</div>`).join("")}</div>`,
     () => { const v = VIA(S.el); return `<h2>Abilità e legami</h2><p class="muted">Scegli un'abilità della tua Via e due persone: una che ti copre le spalle, una che non sopporti.</p><div class="cr-ab">${(v.a || []).map(([t, dsc]) => `<button class="${S.ab === t ? "on" : ""}" data-ab="${esc(t)}"><b>${esc(t)}</b><span>${esc(dsc)}</span></button>`).join("") || '<p class="muted">Prima scegli la Via.</p>'}</div><div class="cr-2">${field("l1", "Legame positivo · Nome: perché", "Rhea Calloway: mi ha coperto al lago")}${field("l2", "Legame negativo · Nome: perché", "Seren Aldaine: mi ha umiliato a lezione")}</div>`; },
     () => `<h2>La storia</h2>${field("pensiero", "Cosa pensa (una frase)", "Se non mi guardano, non possono vedermi tremare.")}${field("voce", "Voce di corridoio", "Dicono che…")}${field("rifugio", "Rifugio", "Il posto dove va quando tutto brucia")}${field("storia", "Storia", "Da dove viene, cosa vuole, cosa nasconde.", 8)}`
   ];
@@ -1802,6 +1810,7 @@ function start() {
   else if (id === "online") safe(onlinePage, "online");
   else if (id === "search") { if (!safe(searchPage, "search")) safe(topicListPage, "list"); }
   else if (id === "msg" || id === "user") safe(cpPage, "cp");
+  else safe(authPage, "auth");
   if (!isErr && !H.classList.contains("alf-has-head") && id !== "board" && id !== "forum" && id !== "topic") safe(errorPage, "error2");
   safe(postHead, "posthead");
   safe(composer, "composer"); safe(composerPlus, "composer+");

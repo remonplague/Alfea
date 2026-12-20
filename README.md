@@ -54,3 +54,25 @@ Finché lo staff non decide altrimenti, tutte le sezioni sono invisibili e chius
 
 ---
 GDR amatoriale e non ufficiale. *Fate: The Winx Saga* e *Winx Club* appartengono ai rispettivi proprietari.
+
+## Pagine personalizzate (ultima versione)
+
+Oltre a Biblioteca e Grimorio, il sito ha nove pagine nuove. In Pagine personalizzate ognuna contiene solo `<div id="alf-page" data-page="NOME"></div>`, con accesso chiuso a ospiti e utenti (lockdown):
+
+| Indirizzo | Pagina |
+|---|---|
+| `/?pag=episodi` | Tutti gli episodi, con filtri per luogo e personaggio |
+| `/?pag=cast` | L'annuario: personaggi, prestavolti occupati, suite |
+| `/?pag=mappa` | La mappa interattiva dell'Oltremondo |
+| `/?pag=legami` | La rete dei legami tra i personaggi |
+| `/?pag=sussurri` | Il Sussurro, il giornale dei pettegolezzi |
+| `/?pag=crea` | Il creatore guidato della scheda |
+| `/?pag=staff` | La Presidenza (staff) |
+| `/?pag=guida` | Primi passi e codici del forum |
+| `/?pag=cronologia` | La cronologia |
+
+Anche le pagine di ForumFree sono ridisegnate: profilo, registro utenti, utenti collegati, ricerca interna (non Google), discussioni attive, messaggi e pannello (anche su msg.forumfree.it), pagine di errore e di accesso, pagine per scrivere.
+
+## Codici narrativi nei post
+
+`[sms:Nome]...[/sms]` (senza nome: messaggio mandato), `[lettera:Mittente]...[/lettera]`, `[pensiero]...[/pensiero]`, `[ricordo:Quando]...[/ricordo]`, `[png:Nome]...[/png]`, `[incanto:Nome]...[/incanto]`, `[nota]...[/nota]`, `[musica:Titolo - Artista]`. Si aggiungono con i pulsanti sotto il box di scrittura.

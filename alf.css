@@ -1503,7 +1503,7 @@ html.alf-skin .alf-postx+.container{margin-top:-20px}
 .alf .cr-d{display:flex;gap:6px}
 .alf .cr-d button{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line2);transition:background .15s,border-color .15s}
 .alf .cr-d button.on{background:var(--el);border-color:var(--el)}
-.alf .cr-d button.via{background:#fff;border-color:#fff;cursor:default}
+.alf .cr-d button.vdot{background:#fff;border-color:#fff;cursor:default}
 .alf .cr-ab{display:grid;gap:8px;margin-bottom:18px}
 .alf .cr-ab button{text-align:left;padding:14px 16px;border:1px solid var(--line2);border-radius:12px;color:var(--ink);background:#0b0f15}
 .alf .cr-ab button.on{border-color:var(--el);box-shadow:inset 0 0 0 1px var(--el)}
