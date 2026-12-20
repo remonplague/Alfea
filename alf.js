@@ -248,7 +248,7 @@ function threadsApi(f) {
     for (let p = 2; p <= Math.min(pages, 6); p++) more.push(api("/api.php?f=" + f + "&st=" + (p - 1) * 30).then(k => k.threads || []).catch(() => []));
     return Promise.all(more).then(r => { r.forEach(x => list = list.concat(x)); return list.map(t => { const i = t.info || {}; return {
       t: String(t.id), title: unHtml(t.title || ""), desc: unHtml(t.desc || ""), f: String(f),
-      replies: nInt(i.replies != null ? i.replies : t.replies), views: nInt(i.views != null ? i.views : t.views),
+      replies: nInt(i.stats && i.stats.replies != null ? i.stats.replies : i.replies), views: nInt(i.stats && i.stats.views != null ? i.stats.views : i.views),
       start: apiDate(i.start && i.start.date), startBy: (i.start && i.start.name) || "", mid: String((i.start && i.start.id) || ""),
       last: apiDate(i.last && i.last.date), lastBy: (i.last && i.last.name) || "", status: String(i.status || ""), pinned: +i.pinned || 0 }; }); });
   });
@@ -324,7 +324,7 @@ function chars(force) {
       c.nome = c.nome || x.title; c.t = x.t; c.mid = x.mid; c.player = x.startBy; c.st = x.st;
       c.k = fold(c.nome).split(" ")[0];
       return c.el || c.img ? c : null;
-    })).then(r => r.filter(Boolean));
+    })).then(r => r.filter(Boolean).sort((a, b) => +a.t - +b.t));
   }));
 }
 /* i personaggi del prototipo, se il forum non ne ha ancora */
@@ -690,7 +690,7 @@ function epCard(e, info, i) {
   const s = SEZ.find(x => x.id === e.place) || {}, who = info && info.pgs && info.pgs.length ? info.pgs : [];
   const c = who[0] ? elOfC(who[0]) : EL[PEL[e.place] || "luce"], prog = info && info.clk ? Math.round(info.clk[0] / info.clk[1] * 100) : Math.min(100, 8 + e.replies * 6);
   const mom = info && info.mom ? info.mom : "";
-  return `<a class="epc" href="/?t=${e.t}" style="--epc:${c.c}"><div class="th16"><img loading="lazy" src="${U(SIMG[e.place], 720)}" alt=""><span class="code">${epCode(e.n)} · ${esc(s.n || "")}</span>${mom ? `<span class="chip mom ${/coprif|notte/i.test(mom) ? "night" : "day"}">${esc(mom)}</span>` : ""}<span class="playi">${PLAYI}</span></div><div class="prog" aria-label="${info && info.clk ? "Orologio " + info.clk[0] + " su " + info.clk[1] : "Avanzamento"}"><i style="width:${prog}%"></i></div><div class="b"><h3>${esc(e.title)}</h3><p class="syn2">${esc((info && info.syn) || e.desc || "Un nuovo episodio della Stagione III.")}</p><div class="m"><span class="faces">${who.slice(0, 4).map(avC).join("")}</span><span>${esc(ago(e.last) || "")}</span></div></div></a>`;
+  return `<a class="epc" href="/?t=${e.t}" style="--epc:${c.c}"><div class="th16"><img loading="lazy" src="${U(SIMG[e.place], 720)}" alt=""><span class="ecode">${epCode(e.n)} · ${esc(s.n || "")}</span>${mom ? `<span class="chip mom ${/coprif|notte/i.test(mom) ? "night" : "day"}">${esc(mom)}</span>` : ""}<span class="playi">${PLAYI}</span></div><div class="prog" aria-label="${info && info.clk ? "Orologio " + info.clk[0] + " su " + info.clk[1] : "Avanzamento"}"><i style="width:${prog}%"></i></div><div class="b"><h3>${esc(e.title)}</h3><p class="syn2">${esc((info && info.syn) || e.desc || "Un nuovo episodio della Stagione III.")}</p><div class="m"><span class="faces">${who.slice(0, 4).map(avC).join("")}</span><span>${esc(ago(e.last) || "")}</span></div></div></a>`;
 }
 const avC = c => `<span class="av" style="--c:${elOfC(c).c}" title="${esc(c.nome)}"><img loading="lazy" src="${esc(imgOf(c, 120, 120))}" alt="" referrerpolicy="no-referrer"></span>`;
 /* sinossi, personaggi, momento e orologio dal primo post */
@@ -964,6 +964,13 @@ function section() {
   const cont = $(".container"); cont.parentNode.insertBefore(top, cont);
   H.classList.add("alf-is-sec");
   const box = $("#alf-rows");
+  const subs = $$(".container > ul.board li[id^='f']").filter(li => $("h3 a", li));
+  if (subs.length) {
+    const sb = el("div", "alf-subs");
+    sb.innerHTML = subs.map(li => { const a = $("h3 a", li), id = li.id.slice(1), o = OFF[OFFK[id]], n = nInt(txt($(".topics em", li))), ds = txt($(".desc", li));
+      return `<a class="asub" href="${esc(a.getAttribute("href"))}"><span class="asub-ph"><img loading="lazy" src="${U(o ? o[1] : "1476362555312-ab9e108a0b7e", 600)}" alt=""></span><span class="asub-in"><b>${esc(txt(a))}</b>${ds ? `<span>${esc(ds)}</span>` : ""}<i>${n === 1 ? "1 discussione" : n + " discussioni"}</i></span></a>`; }).join("");
+    box.before(sb);
+  }
   if (f === SEC.approvate || f === SEC.revisione) { sheetGrid(rows, box); return; }
   if (!rows.length) { box.innerHTML = `<div class="dr-empty">${p ? "Nessun episodio, per ora. Il primo lo apri tu." : "Qui non ha ancora scritto nessuno."}</div>`; main && main.classList.add("alf-folded"); return; }
   const mk = (li, i, n) => {
@@ -974,7 +981,7 @@ function section() {
   box.innerHTML = rows.map((li, i) => mk(li, i, 0)).join("");
   main && main.classList.add("alf-folded");
   if (p) episodes().then(eps => { const by = {}; eps.forEach(e => by[e.t] = e.n); box.innerHTML = rows.map((li, i) => mk(li, i, by[(li.className.match(/(?:^|\s)t(\d+)/) || [])[1]])).join(""); });
-  if (isStaff()) { const b = el("button", "alf-classic", "Elenco classico (moderazione)"); b.onclick = () => main.classList.toggle("alf-folded"); box.after(b); }
+  if (isStaff()) { const b = el("button", "alf-classic", "Elenco classico (moderazione)"); b.onclick = () => { main.classList.toggle("alf-folded"); H.classList.toggle("alf-classic-on"); }; box.after(b); }
 }
 function sheetGrid(rows, box) {
   const main = $(".forum");
