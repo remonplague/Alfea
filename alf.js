@@ -412,7 +412,7 @@ function popKind(li) {
   if (/moderaz/.test(t)) return "mod"; if (/discussion/.test(t)) return "disc"; return "more";
 }
 function popMenus(mw) {
-  $$("li.menu", mw).forEach(li => {
+  $$("ul.left > li.menu", mw).forEach(li => {
     const kind = popKind(li), a = $(":scope > a", li);
     if (!a || li.dataset.alf) return;
     li.dataset.alf = kind; li.classList.add("alf-mi", "alf-mi-" + kind);
@@ -585,12 +585,12 @@ function homeHTML(C) {
   <div class="bcontent">
    <div class="orig"><span class="dia" aria-hidden="true"></span>Un GDR play by forum</div>
    <div class="fate" aria-hidden="true">Fate · La saga continua</div>
-   <h1 class="title">ALFEA</h1>
+   <h1 class="atitle">ALFEA</h1>
    <div class="meta"><b class="fit" id="fit">Per ogni magia</b><span>2026</span><span class="age">18+</span><span>Stagione III</span><span class="box" id="ep-count">Episodi in corso</span></div>
    <p class="syn">Quattro anni dopo la Saga, la Barriera che protegge Alfea ha cominciato a cantare. Otto Muti aspettano al margine del Bosco, Isla Merrow è scomparsa nel lago, e Solaria ha mandato un'Osservatrice. <span id="ev-line"></span></p>
    <div class="bact">
     <a class="pbtn play" id="play-first" href="/?f=${SEC.lago}">${PLAYI}<span>Gioca</span></a>
-    <button class="pbtn info" data-det="lago">${ico("star", 22).replace('class="ico"', 'class="ico" style="display:none"')}<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10.5v6M12 7.2v.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Altre info</button>
+    <button class="pbtn inf" data-det="lago">${ico("star", 22).replace('class="ico"', 'class="ico" style="display:none"')}<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10.5v6M12 7.2v.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Altre info</button>
     <button class="pbtn ghost" id="sigla-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9v6l5-3z"/></svg>Guarda la sigla</button>
    </div>
    <div class="genre"><span>Fantasy</span><span>Teen drama</span><span>Mistero</span><span>Magia elementale</span></div>
@@ -604,7 +604,7 @@ function homeHTML(C) {
   <section class="row" id="cast"><div class="rh"><h2>Il cast</h2><span class="rs">Personaggi originali · passa sopra un ritratto</span><div class="arrows"><button data-rail="castrail" data-d="-1" aria-label="Indietro">‹</button><button data-rail="castrail" data-d="1" aria-label="Avanti">›</button></div></div><div class="rail" id="castrail"></div><p class="cast-hint" id="cast-hint"></p></section>
   <section class="row" id="luoghi"><div class="rh"><h2>La Dimensione Magica</h2><div class="zones" id="zones" role="group" aria-label="Filtra i luoghi"></div><div class="arrows"><button data-rail="plist" data-d="-1" aria-label="Indietro">‹</button><button data-rail="plist" data-d="1" aria-label="Avanti">›</button></div></div><div class="rail places4" id="plist"></div></section>
   <section class="row" id="precedenti"><div class="rh"><h2>Nelle puntate precedenti</h2><span class="rs">La serie si è fermata dopo due stagioni. La terza la scrivete voi.</span></div><div class="rail" id="prev"></div></section>
-  <section class="soon" id="prossimamente"><div class="soon-ph" aria-hidden="true"><img loading="lazy" src="${U(soon.img, 2200)}" alt=""></div><div class="soon-in"><div class="kick">Prossimamente · evento</div><h2 class="h2">${esc(soon.t).replace(/più Lunga$/, "<em>più Lunga</em>")}</h2><p>${esc(soon.p)}</p><div class="soon-row"><div class="cd" id="ev-n"></div><button class="pbtn info" id="remind" aria-pressed="${sget("remind") === "1"}">${ico("bell", 22)}<span>${sget("remind") === "1" ? "Ti avviseremo" : "Ricordamelo"}</span></button></div></div></section>
+  <section class="soon" id="prossimamente"><div class="soon-ph" aria-hidden="true"><img loading="lazy" src="${U(soon.img, 2200)}" alt=""></div><div class="soon-in"><div class="kick">Prossimamente · evento</div><h2 class="h2">${esc(soon.t).replace(/più Lunga$/, "<em>più Lunga</em>")}</h2><p>${esc(soon.p)}</p><div class="soon-row"><div class="cd" id="ev-n"></div><button class="pbtn inf" id="remind" aria-pressed="${sget("remind") === "1"}">${ico("bell", 22)}<span>${sget("remind") === "1" ? "Ti avviseremo" : "Ricordamelo"}</span></button></div></div></section>
   <section class="row" id="fuori"><div class="rh"><h2>Dietro le quinte</h2><span class="rs">Regolamento, schede, ambientazione e sistema</span></div><div class="rail og">${off}</div></section>
   <section class="band" id="cronaca"><div class="cron-bg"><img loading="lazy" src="${U("1476362555312-ab9e108a0b7e", 2000)}" alt=""></div><div class="wrap" style="position:relative"><div class="kick">La Cronaca</div><h2 class="h2">Gli <em>Orologi</em> della stagione</h2><div class="cron"><div><p class="lede" style="margin-top:0">Ogni giocata chiusa sposta qualcosa. Sette forze si muovono attorno ad Alfea, da Solaria a Torre Nuvola, e una non ha ancora un nome.</p><div class="suites" id="suites"></div><p class="luce-hint">Le Fate della Luce giurano di vedere frasi scritte nella nebbia, sopra il lago.</p></div><div class="factions" id="factions"></div></div></div></section>
  </div>`;
@@ -753,7 +753,7 @@ function detHTML(s, eps, cast) {
   const byT = {}; cast.forEach(c => { if (c.t) byT[c.t] = c; });
   const list = mine.length ? mine.map((e, i) => `<a class="dr" href="/?t=${e.t}"><span class="k">${i + 1}</span><span class="tn"><img loading="lazy" src="${U(SIMG[s.id], 320)}" alt=""><span class="pr"><i style="width:${Math.min(100, 8 + e.replies * 6)}%"></i></span></span><span><b>${esc(epCode(e.n))} · ${esc(e.title)}</b><span>${esc(e.desc || "")}${e.desc ? " · " : ""}${e.replies} risposte · aperta da ${esc(e.startBy)}</span></span><span class="w">${esc(ago(e.last))}</span></a>`).join("")
     : `<div class="dr-empty">Nessun episodio, per ora. Il primo lo apri tu.</div>`;
-  return `<div class="dh" style="--rgb:${rgb}"><img src="${U(SIMG[s.id], 1500)}" alt=""><div class="dt"><span class="zt">${esc(s.g)}</span><h2 id="det-t">${esc(s.n)}</h2><div class="bact"><a class="pbtn play" href="/?f=${SEC[s.id]}">${PLAYI}Entra</a>${isGuest() ? "" : `<a class="pbtn info" href="/?act=Post&CODE=00&f=${SEC[s.id]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Apri una giocata</a>`}</div></div></div>
+  return `<div class="dh" style="--rgb:${rgb}"><img src="${U(SIMG[s.id], 1500)}" alt=""><div class="dt"><span class="zt">${esc(s.g)}</span><h2 id="det-t">${esc(s.n)}</h2><div class="bact"><a class="pbtn play" href="/?f=${SEC[s.id]}">${PLAYI}Entra</a>${isGuest() ? "" : `<a class="pbtn inf" href="/?act=Post&CODE=00&f=${SEC[s.id]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Apri una giocata</a>`}</div></div></div>
   <div class="db" style="--rgb:${rgb}"><div><div class="meta2"><span class="hot">${open === 1 ? "1 episodio" : open + " episodi"}</span><span>${inf.rp} risposte</span><span class="box">${s.sub.length} sottosezioni</span>${inf.when ? `<span>ultimo post ${esc(inf.when.replace(/,.*$/, ""))}</span>` : ""}</div><p>${esc(s.d)}</p>${seenHTML(s.id)}</div>
   <aside><div><b>Dove:</b> ${s.sub.map(esc).join(", ")}</div><div><b>In una riga:</b> ${esc(s.s)}</div><div class="mbv" style="display:flex;gap:6px">${PICON[s.id].map(x => `<span style="width:42px;height:42px;border-radius:4px;overflow:hidden;display:block"><img src="${T(x)}" alt="" style="width:100%;height:100%;object-fit:cover"></span>`).join("")}</div></aside></div>
   <div class="dl" style="--rgb:${rgb}"><h3>Episodi <small>girati qui</small></h3>${list}</div>`;
@@ -789,7 +789,7 @@ function sigOpen() {
     const isla = cast.find(c => c.k === "isla") || protoChars().find(c => c.k === "isla");
     const wr = EL[curEl()] ? EL[curEl()].rgb : "255,211,77", wk = EL[curEl()] ? curEl() : "luce";
     $("#sg-stage").innerHTML = SIG.map((s, i) => {
-      if (s.title) return `<div class="sg-s title" data-i="${i}"><b>ALFEA</b><span>Stagione III · La Notte più Lunga</span><a class="pbtn play" href="${$("#play-first") ? $("#play-first").getAttribute("href") : "/"}" data-sg-close>${PLAYI}Gioca ora</a></div>`;
+      if (s.title) return `<div class="sg-s atitle" data-i="${i}"><b>ALFEA</b><span>Stagione III · La Notte più Lunga</span><a class="pbtn play" href="${$("#play-first") ? $("#play-first").getAttribute("href") : "/"}" data-sg-close>${PLAYI}Gioca ora</a></div>`;
       if (s.cut != null) { const c = sgCast[s.cut]; if (!c) return `<div class="sg-s cut" data-i="${i}"></div>`; const e = elOfC(c); return `<div class="sg-s cut" data-i="${i}" style="--rgb:${e.rgb}"><img src="${esc(imgOf(c, 1400, 900))}" alt="" referrerpolicy="no-referrer"><i class="flash"></i><div class="who"><b>${esc(firstName(c.nome))}</b><span>${esc(e.n)}</span></div></div>`; }
       if (s.isla) return `<div class="sg-s cut" data-i="${i}" style="--rgb:47,184,255"><img src="${esc(imgOf(isla, 1400, 900))}" alt="" referrerpolicy="no-referrer"><i class="flash" style="opacity:.55"></i></div>`;
       return `<div class="sg-s" data-i="${i}" style="${s.wings ? `--rgb:${wr};--wf:url(#wg-${wk})` : ""}"><img src="${U(s.img, 2000)}" alt="">${s.wings ? `<div class="wbig">${wing("incanto")}</div>` : ""}</div>`;
@@ -811,7 +811,7 @@ function sigShow(i) {
   sgFx = c ? c.el : s.fx || (s.title ? "luce" : "luce");
   const fl = $("#sg-flash"); fl.style.setProperty("--rgb", c ? elOfC(c).rgb : s.title ? "255,255,255" : "200,210,255"); fl.classList.remove("go"); void fl.offsetWidth; if (c || s.title || i === 0) fl.classList.add("go");
   MUS.cue(s, i, c);
-  if (s.title) setTimeout(() => { const a = $(".sg-s.title .pbtn"); if (a) a.focus({ preventScroll: true }); }, 300);
+  if (s.title) setTimeout(() => { const a = $(".sg-s.atitle .pbtn"); if (a) a.focus({ preventScroll: true }); }, 300);
 }
 function sigNext() { const n = sgI + 1; if (n >= SIG.length) return; sigShow(n); if (!SIG[n].title) sgT.push(setTimeout(sigNext, sigDur(SIG[n]))); }
 function sigClose() { sgT.forEach(clearTimeout); sgT = []; const g = $("#sigla"); if (!g || g.hidden) return; g.hidden = true; H.classList.remove("alf-sigla-on"); $("#sg-stage").innerHTML = ""; cancelAnimationFrame(sgRaf); MUS.stop(); if (sgFocus && sgFocus.focus) sgFocus.focus({ preventScroll: true }); }
@@ -938,12 +938,12 @@ function section() {
     const rgb = prgb(p.id);
     top.innerHTML = `<div class="sov" style="--rgb:${rgb}"><div class="sov-ph"><img src="${U(SIMG[p.id], 2000)}" alt=""></div><div class="sov-in"><div class="crumb">${crumbFor(f)}</div><span class="zt">${esc(p.g)}</span><h1>${esc(p.n)}</h1>
       <div class="meta2"><span class="hot">${rows.length === 1 ? "1 episodio" : rows.length + " episodi"}</span><span>${esc(p.s)}</span><span class="box">${p.sub.length} sottosezioni</span></div>
-      <div class="bact">${rows[0] ? `<a class="pbtn play" href="${esc($("h3 a", rows[0]).getAttribute("href"))}">${PLAYI}Ultimo episodio</a>` : ""}${nt ? `<a class="pbtn info" href="${esc(nt)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Apri una giocata</a>` : ""}</div>
+      <div class="bact">${rows[0] ? `<a class="pbtn play" href="${esc($("h3 a", rows[0]).getAttribute("href"))}">${PLAYI}Ultimo episodio</a>` : ""}${nt ? `<a class="pbtn inf" href="${esc(nt)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Apri una giocata</a>` : ""}</div>
       <p class="sov-d">${esc(p.d)}</p><div class="sov-g"><div>${seenHTML(p.id)}</div><aside><div><b>Dove:</b> ${p.sub.map(esc).join(", ")}</div><div class="mbv" style="display:flex;gap:6px">${PICON[p.id].map(x => `<span class="mb1"><img src="${T(x)}" alt=""></span>`).join("")}</div></aside></div></div></div>
       <div class="dl" style="--rgb:${rgb}"><h3>Episodi <small>girati a ${esc(p.n)}</small></h3><div id="alf-rows"></div></div>`;
   } else {
     const img = off ? U(off[1], 2000) : U("1476362555312-ab9e108a0b7e", 2000), desc = txt($(".forum .mback .mdesc")) || (off ? off[4] : "");
-    top.innerHTML = phead(img, crumbFor(f), esc(SECNAME(f)), esc(desc), "Dietro le quinte", nt ? `<div class="bact" style="margin-top:22px"><a class="pbtn info" href="${esc(nt)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>${f === SEC.revisione || f === SEC.schede ? "Nuova scheda" : "Nuova discussione"}</a></div>` : "")
+    top.innerHTML = phead(img, crumbFor(f), esc(SECNAME(f)), esc(desc), "Dietro le quinte", nt ? `<div class="bact" style="margin-top:22px"><a class="pbtn inf" href="${esc(nt)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>${f === SEC.revisione || f === SEC.schede ? "Nuova scheda" : "Nuova discussione"}</a></div>` : "")
       + `<div class="wrap alf-offlist"><div id="alf-rows"></div></div>`;
   }
   const cont = $(".container"); cont.parentNode.insertBefore(top, cont);
