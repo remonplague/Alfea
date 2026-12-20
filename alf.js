@@ -239,9 +239,11 @@ function pool(list, n, fn) {
   return Promise.all(ps).then(() => out);
 }
 
-/* ---------- le discussioni di una sezione ---------- */
-function threads(f) {
-  return api("/api.php?f=" + f).then(j => {
+/* ---------- le discussioni di una sezione: API di ForumFree, oppure la pagina stessa ---------- */
+let noApi = ss("noapi") === 1;
+function apiTry(u) { if (noApi) return Promise.reject(new Error("noapi")); return api(u).catch(e => { noApi = true; ss("noapi", 1); throw e; }); }
+function threadsApi(f) {
+  return apiTry("/api.php?f=" + f).then(j => {
     let list = (j.threads || []).slice(); const pages = (j.info && j.info.pages) || 1, more = [];
     for (let p = 2; p <= Math.min(pages, 6); p++) more.push(api("/api.php?f=" + f + "&st=" + (p - 1) * 30).then(k => k.threads || []).catch(() => []));
     return Promise.all(more).then(r => { r.forEach(x => list = list.concat(x)); return list.map(t => { const i = t.info || {}; return {
@@ -249,8 +251,19 @@ function threads(f) {
       replies: nInt(i.replies != null ? i.replies : t.replies), views: nInt(i.views != null ? i.views : t.views),
       start: apiDate(i.start && i.start.date), startBy: (i.start && i.start.name) || "", mid: String((i.start && i.start.id) || ""),
       last: apiDate(i.last && i.last.date), lastBy: (i.last && i.last.name) || "", status: String(i.status || ""), pinned: +i.pinned || 0 }; }); });
-  }).catch(() => []);
+  });
 }
+function rowInfo(li, f) {
+  const a = $("h3 a", li) || $(".bb a", li), w = $(".zz .when", li);
+  return { t: (li.className.match(/(?:^|\s)t(\d+)/) || [])[1] || ((a && a.getAttribute("href") || "").match(/[?&]t=(\d+)/) || [])[1] || "",
+    title: txt(a), desc: txt($(".desc", li)), f: String(f), replies: nInt(txt($(".yy .replies em", li))), views: nInt(txt($(".yy .views em", li))),
+    start: 0, startBy: txt($(".xx a", li)), mid: (li.className.match(/(?:^|\s)m(\d+)/) || [])[1] || "",
+    last: parseWhen(txt(w)), lastBy: txt($(".zz .who a", li)), status: /closed|chius/i.test(li.className) ? "closed" : "", pinned: /importante|pinned|announce/i.test(li.className) ? 1 : 0 };
+}
+function threadsHTML(f) { return getDoc("/?f=" + f).then(doc => $$("ol.big_list > li", doc).filter(li => $("h3 a", li)).map(li => rowInfo(li, f)).filter(x => x.t)); }
+function threads(f) { return threadsApi(f).catch(() => threadsHTML(f)).catch(() => []); }
+function msgsHTML(t) { return getDoc("/?t=" + t).then(doc => $$(".topic li.post, li.post", doc).map(p => { const c = bodyCell(p); return { id: nInt(p.id), content: c ? c.innerHTML : "", name: txt($(".nick a", p)) }; })); }
+function msgs(t) { return apiTry("/api.php?t=" + t).then(j => j.messages || []).catch(() => msgsHTML(t)).catch(() => []); }
 const MEMO = {};
 function cached(key, ttl, make) {
   const hit = ls(key);
@@ -262,7 +275,8 @@ function cached(key, ttl, make) {
 /* tutte le giocate: numerate in ordine di apertura, come episodi della Stagione III */
 function episodes(force) {
   if (force) ls("eps", null);
-  return cached("eps", 4 * 60e3, () => pool(GAME.map(k => SEC[k]), 6, threads).then(r => {
+  const known = $("ul.board") ? GAME.filter(k => { const li = $("li#f" + SEC[k]); return !li || nInt(txt($(".topics em", li))) > 0; }) : GAME;
+  return cached("eps", 6 * 60e3, () => pool(known.map(k => SEC[k]), 6, threads).then(r => {
     let all = []; r.forEach(x => { if (x) all = all.concat(x); });
     all = all.filter(t => t.t);
     all.sort((a, b) => +a.t - +b.t);
@@ -277,7 +291,7 @@ const PGRE = /\[pg[:=](\d{5,12})\]/i, PGALL = /\s*\[pg[:=]\d{5,12}\]\s*/gi;
 const FIELDS = { nome: /^nome$/, el: /^(elemento|magia)$/, via: /^via$/, anno: /^anno$/, origine: /^(origine|provenienza)$/, emozione: /^(emozione|emozione[- ]ancora)$/, suite: /^suite$/,
   tr: /^(trasformazione|stadio)$/, img: /^(prestavolto|ritratto|immagine|avatar)$/, pv: /^(prestavolto nome|volto)$/, pensiero: /^(pensiero|pensa)$/, voce: /^(voce|voci|voce di corridoio)$/,
   intuito: /^intuito$/, prodezza: /^prodezza$/, animo: /^animo$/, stress: /^stress$/, fiamma: /^fiamma$/, abilita: /^(abilita|abilita della via)$/, legami: /^legami$/, rifugio: /^rifugio$/,
-  storia: /^(storia|biografia)$/, carattere: /^(carattere|personalita)$/, aspetto: /^aspetto$/, eta: /^eta$/, poster: /^poster$/ };
+  storia: /^(storia|biografia)$/, stato: /^(stato|png)$/, carattere: /^(carattere|personalita)$/, aspetto: /^aspetto$/, eta: /^eta$/, poster: /^poster$/ };
 function parseSheet(raw) {
   const c = {}; let cur = null;
   String(raw || "").replace(PGALL, " ").split(/\n/).forEach(line => {
@@ -292,13 +306,14 @@ function parseSheet(raw) {
   c.az = az;
   const e = fold(c.el || ""); c.el = Object.keys(EL).find(k => e.indexOf(fold(EL[k].n)) > -1 || e.indexOf(k) > -1) || (/special/.test(e) ? "spec" : "");
   const t = fold(c.tr || ""); c.tr = c.el === "spec" ? -1 : /incanto/.test(t) ? 2 : /ali/.test(t) ? 1 : 0;
+  if (c.stato) c.npc = c.stato;
   c.stress = nInt(c.stress); c.fiamma = nInt(c.fiamma);
   c.abilita = String(c.abilita || "").split(/[,;\n]/).map(s => s.trim()).filter(Boolean);
   c.legami = String(c.legami || "").split(/\n|\|/).map(s => s.trim()).filter(Boolean).map(s => { const m = s.match(/^([+\-−])\s*([^:]+):\s*(.*)$/); return m ? [m[2].trim(), m[1] === "+" ? "+" : "-", m[3]] : [s, "+", ""]; });
   const im = String(c.img || "").match(/https?:\/\/\S+/); c.img = im ? im[0].replace(/["'<>].*$/, "") : "";
   return c;
 }
-function firstPost(t) { return api("/api.php?t=" + t).then(j => (j.messages || [])[0] || null); }
+function firstPost(t) { return msgs(t).then(m => m[0] || null); }
 function chars(force) {
   if (force) ls("chars", null);
   return cached("chars", 15 * 60e3, () => Promise.all(SHEETS.map(threads)).then(lists => {
@@ -682,8 +697,8 @@ const avC = c => `<span class="av" style="--c:${elOfC(c).c}" title="${esc(c.nome
 function epInfo(e, byT) {
   const key = "ep-" + e.t + "-" + e.replies, hit = ss(key);
   if (hit) return Promise.resolve(Object.assign(hit, { pgs: (hit.pgt || []).map(t => byT[t]).filter(Boolean) }));
-  return api("/api.php?t=" + e.t).then(j => {
-    const ms = j.messages || [], first = ms[0] ? unHtml(ms[0].content || "") : "";
+  return msgs(e.t).then(ms => {
+    const first = ms[0] ? unHtml(ms[0].content || "") : "";
     const pgt = []; ms.forEach(m => { const mm = String(m.content || "").match(PGRE); if (mm && pgt.indexOf(mm[1]) < 0) pgt.push(mm[1]); });
     const clk = first.match(/orologio:?\s*(\d+)\s*\/\s*(\d+)/i), mom = (first.match(/momento:\s*([^\n]+)/i) || [])[1] || "";
     const syn = first.replace(PGALL, " ").split("\n").map(s => s.trim()).filter(s => s && !/^(orologio|momento|personaggi|obiettivo|luogo)\s*:/i.test(s) && !/^\[/.test(s)).join(" ").replace(/\s+/g, " ").slice(0, 190);
@@ -1001,9 +1016,21 @@ function posts(f) {
       charByT(m[1]).then(c => { const side = authorCell(post); if (!side || !c) return; side.insertAdjacentHTML("afterbegin", pgSide(c, post)); post.classList.add("alf-has-pc"); post.style.setProperty("--c", elOfC(c).c); post.style.setProperty("--crgb", elOfC(c).rgb); });
     }
     dice(cell, post);
-    if (game) { cell.classList.add("alf-prose"); if (i === 0 && first) post.classList.add("alf-first"); }
+    if (game) { cell.classList.add("alf-prose"); if (i === 0 && first) { post.classList.add("alf-first"); sceneBar(cell); } }
     if (sheetSec && i === 0 && first) sheet(post, cell);
   });
+}
+/* Momento e Orologio del primo post diventano la barra della scena */
+function sceneBar(cell) {
+  let mom = "", clk = null;
+  const w = d.createTreeWalker(cell, NodeFilter.SHOW_TEXT), kill = []; let n;
+  while ((n = w.nextNode())) { const v = n.nodeValue.trim(); let m;
+    if ((m = v.match(/^momento:\s*(.+)$/i))) { mom = m[1]; kill.push(n); }
+    else if ((m = v.match(/^orologio:\s*(\d+)\s*\/\s*(\d+)\s*(.*)$/i))) { clk = [+m[1], +m[2], m[3]]; kill.push(n); } }
+  if (!mom && !clk) return;
+  kill.forEach(k => { let s = k.nextSibling; while (s && s.nodeType === 1 && s.tagName === "BR") { const nx = s.nextSibling; s.remove(); s = nx; if (s && s.nodeType === 1 && s.tagName === "BR") continue; break; } k.remove(); });
+  const bar = el("div", "alf alf-scene", (mom ? `<span class="chip ${/coprif|notte/i.test(mom) ? "night" : "day"}">${esc(mom)}</span>` : "") + (clk ? `<span class="sc-clk">${clock(clk[1], clk[0], 34)}<span><small>Orologio della giocata</small><b>${esc(clk[2] || "")}</b> · ${clk[0]} su ${clk[1]}</span></span>` : ""));
+  cell.insertBefore(bar, cell.firstChild);
 }
 function pgSide(c, post) {
   const e = elOfC(c), nick = txt($(".nick a", post) || $(".nick", post));
