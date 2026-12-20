@@ -1,0 +1,7 @@
+/* ALFEA - base di emergenza. La grafica vera arriva da GitHub (alf.css) e mette la classe alf-skin sulla pagina: da quel momento queste regole non valgono piu'. Restano per le pagine di errore e per quando i file non arrivano. Niente classi con l'iniziale maiuscola: ForumFree le rinomina. */
+html:not(.alf-skin) body{background:#06070b!important;color:#d9dce4;font:15px/1.6 Manrope,system-ui,sans-serif}
+html:not(.alf-skin) a{color:#f2f3f7;text-decoration:none}
+html:not(.alf-skin) a:hover{color:#ffd34d}
+html:not(.alf-skin) .container{max-width:1200px;margin:30px auto;padding:0 30px 40px;background:#0c0e14!important;border:0!important;box-shadow:none!important;color:#d9dce4}
+html:not(.alf-skin) .skin_tbl,html:not(.alf-skin) .mainbg,html:not(.alf-skin) .mback,html:not(.alf-skin) .title,html:not(.alf-skin) td{background:transparent!important;color:#d9dce4!important;border-color:rgba(220,228,240,.12)!important}
+html:not(.alf-skin) input,html:not(.alf-skin) textarea,html:not(.alf-skin) select{background:#11141c!important;color:#f2f3f7!important;border:1px solid rgba(220,228,240,.22)!important}
